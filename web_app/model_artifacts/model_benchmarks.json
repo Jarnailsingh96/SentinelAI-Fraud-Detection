@@ -1,0 +1,23 @@
+[
+  {
+    "Model":"Logistic Regression",
+    "Precision":0.0968,
+    "Recall":0.8814,
+    "F1_Score":0.1745,
+    "ROC_AUC":0.9437
+  },
+  {
+    "Model":"Random Forest",
+    "Precision":0.2952,
+    "Recall":0.5254,
+    "F1_Score":0.378,
+    "ROC_AUC":0.973
+  },
+  {
+    "Model":"Gradient Boosting",
+    "Precision":0.3271,
+    "Recall":0.5932,
+    "F1_Score":0.4217,
+    "ROC_AUC":0.9741
+  }
+]
