@@ -24,7 +24,7 @@ st.set_page_config(
 if "theme" not in st.session_state:
     st.session_state.theme = "Night"
 
-top_l, top_r = st.columns([5, 1.3])
+top_l, top_r = st.columns([5.2, 1.3])
 with top_r:
     mode = st.radio(
         "Appearance",
@@ -37,20 +37,20 @@ with top_r:
 
 is_night = st.session_state.theme == "Night"
 
-# Monochrome Apple Palette
+# High-Contrast Apple Monochrome Palette (Zero Invisible Elements)
 BG_MAIN = "#000000" if is_night else "#F5F5F7"
-BG_CARD = "#0C0C0E" if is_night else "#FFFFFF"
-BG_SUBTLE = "#141417" if is_night else "#ECECEE"
-BORDER = "rgba(255, 255, 255, 0.10)" if is_night else "rgba(0, 0, 0, 0.08)"
+BG_CARD = "#0D0D10" if is_night else "#FFFFFF"
+BG_SUBTLE = "#16161A" if is_night else "#E8E8ED"
+BORDER = "rgba(255, 255, 255, 0.14)" if is_night else "rgba(0, 0, 0, 0.12)"
 TEXT_PRIMARY = "#F5F5F7" if is_night else "#1D1D1F"
-TEXT_SECONDARY = "#86868B" if is_night else "#6E6E73"
+TEXT_SECONDARY = "#98989D" if is_night else "#515154"
 ACCENT_BTN = "#FFFFFF" if is_night else "#1D1D1F"
 ACCENT_BTN_TEXT = "#000000" if is_night else "#FFFFFF"
-PLOT_GRID = "rgba(255,255,255,0.07)" if is_night else "rgba(0,0,0,0.07)"
+PLOT_GRID = "rgba(255,255,255,0.08)" if is_night else "rgba(0,0,0,0.08)"
 
 st.markdown(f"""
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
   html, body, [class*="css"] {{
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
@@ -68,14 +68,38 @@ st.markdown(f"""
   .stApp {{
     background-color: {BG_MAIN};
     color: {TEXT_PRIMARY};
-    transition: background-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.35s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }}
+
+  /* Force 100% Contrast on All Native Streamlit Labels, Metrics & Radio Buttons */
+  label, .stMarkdown p, div[data-testid="stWidgetLabel"] p, div[role="radiogroup"] label p {{
+    color: {TEXT_PRIMARY} !important;
+  }}
+  div[data-testid="stMetric"] {{
+    background: {BG_CARD};
+    border: 1px solid {BORDER};
+    border-radius: 14px;
+    padding: 16px 18px;
+  }}
+  div[data-testid="stMetricLabel"] p {{
+    color: {TEXT_SECONDARY} !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }}
+  div[data-testid="stMetricValue"] div {{
+    color: {TEXT_PRIMARY} !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
   }}
 
   /* Apple Editorial Hero */
   .apple-hero {{
-    padding: 36px 0 28px 0;
+    padding: 32px 0 26px 0;
     border-bottom: 1px solid {BORDER};
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }}
   .eyebrow {{
     font-size: 12px;
@@ -86,7 +110,7 @@ st.markdown(f"""
     margin-bottom: 10px;
   }}
   .hero-h1 {{
-    font-size: 44px;
+    font-size: 42px;
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.08;
@@ -94,11 +118,11 @@ st.markdown(f"""
     margin: 0 0 12px 0;
   }}
   .hero-p {{
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 400;
     line-height: 1.5;
     color: {TEXT_SECONDARY};
-    max-width: 720px;
+    max-width: 740px;
     margin: 0;
   }}
 
@@ -107,14 +131,14 @@ st.markdown(f"""
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
   }}
   .kpi-card {{
     background: {BG_CARD};
     border: 1px solid {BORDER};
     border-radius: 16px;
     padding: 18px 20px;
-    transition: transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
   }}
   .kpi-card:hover {{
     transform: translateY(-2px);
@@ -130,7 +154,7 @@ st.markdown(f"""
   .kpi-val {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 24px;
-    font-weight: 600;
+    font-weight: 700;
     color: {TEXT_PRIMARY};
     margin-top: 6px;
   }}
@@ -142,12 +166,12 @@ st.markdown(f"""
 
   /* Section Headers */
   .sec-header {{
-    margin: 38px 0 16px 0;
+    margin: 36px 0 16px 0;
     padding-top: 24px;
     border-top: 1px solid {BORDER};
   }}
   .sec-title {{
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 700;
     letter-spacing: -0.025em;
     color: {TEXT_PRIMARY};
@@ -159,52 +183,55 @@ st.markdown(f"""
     margin: 4px 0 0 0;
   }}
 
-  /* Surface Cards */
-  .surface-card {{
-    background: {BG_CARD};
-    border: 1px solid {BORDER};
-    border-radius: 18px;
-    padding: 22px 24px;
-    margin-bottom: 16px;
+  /* All Buttons & Download Buttons (Contrast Locked) */
+  .stButton > button, div[data-testid="stDownloadButton"] > button {{
+    background: {BG_CARD} !important;
+    color: {TEXT_PRIMARY} !important;
+    border: 1px solid {BORDER} !important;
+    border-radius: 980px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 9px 18px !important;
+    transition: all 0.2s ease !important;
   }}
-
-  /* Buttons */
-  .stButton > button {{
-    background: {BG_CARD};
-    color: {TEXT_PRIMARY};
-    border: 1px solid {BORDER};
-    border-radius: 980px;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 16px;
-    transition: all 0.22s cubic-bezier(0.25, 0.1, 0.25, 1);
-  }}
-  .stButton > button:hover {{
-    background: {BG_SUBTLE};
-    border-color: {TEXT_SECONDARY};
-    color: {TEXT_PRIMARY};
-    transform: scale(1.01);
+  .stButton > button:hover, div[data-testid="stDownloadButton"] > button:hover {{
+    background: {BG_SUBTLE} !important;
+    border-color: {TEXT_PRIMARY} !important;
+    color: {TEXT_PRIMARY} !important;
   }}
   .stButton > button[kind="primary"] {{
-    background: {ACCENT_BTN};
-    color: {ACCENT_BTN_TEXT};
-    border: none;
-    font-weight: 600;
-    padding: 11px 22px;
+    background: {ACCENT_BTN} !important;
+    color: {ACCENT_BTN_TEXT} !important;
+    border: none !important;
+    font-weight: 700 !important;
+    padding: 11px 22px !important;
   }}
-  .stButton > button[kind="primary"]:hover {{
-    opacity: 0.88;
-    color: {ACCENT_BTN_TEXT};
+  .stButton > button[kind="primary"] p {{
+    color: {ACCENT_BTN_TEXT} !important;
   }}
 
-  /* Inputs */
-  .stTextArea textarea, .stNumberInput input, .stSelectbox div[data-baseweb="select"] {{
+  /* Textarea, Number Inputs, Selectbox & File Uploader */
+  .stTextArea textarea, .stNumberInput input, div[data-baseweb="select"] > div {{
     background-color: {BG_CARD} !important;
     color: {TEXT_PRIMARY} !important;
     border: 1px solid {BORDER} !important;
     border-radius: 12px !important;
     font-family: 'JetBrains Mono', monospace !important;
     font-size: 13px !important;
+  }}
+  section[data-testid="stFileUploaderDropzone"] {{
+    background-color: {BG_CARD} !important;
+    border: 1px dashed {BORDER} !important;
+    border-radius: 14px !important;
+    color: {TEXT_PRIMARY} !important;
+  }}
+  section[data-testid="stFileUploaderDropzone"] span, section[data-testid="stFileUploaderDropzone"] small {{
+    color: {TEXT_SECONDARY} !important;
+  }}
+  section[data-testid="stFileUploaderDropzone"] button {{
+    background: {BG_SUBTLE} !important;
+    color: {TEXT_PRIMARY} !important;
+    border: 1px solid {BORDER} !important;
   }}
 
   /* Verdict Banners */
@@ -222,7 +249,8 @@ st.markdown(f"""
     border: 1px solid {BORDER};
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    padding: 4px 10px;
+    font-weight: 600;
+    padding: 4px 11px;
     border-radius: 980px;
     margin: 4px 6px 0 0;
   }}
@@ -230,7 +258,7 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
-# DUAL ML & NLP ENGINE TRAINING (CACHED IN MEMORY — ZERO PICKLE CONFLICTS)
+# DUAL ML & NLP ENGINE TRAINING (CACHED IN MEMORY)
 # ---------------------------------------------------------------------------
 @st.cache_resource
 def build_ml_suite():
@@ -422,7 +450,6 @@ with col_out:
     fig_gauge.update_layout(paper_bgcolor="rgba(0,0,0,0)", margin=dict(t=38, b=8, l=24, r=24), height=225)
     st.plotly_chart(fig_gauge, use_container_width=True)
 
-# Forensic Breakdown & Verdict
 chips_html = "".join([f'<span class="tag-pill">{f}</span>' for f in flags])
 verdict_title = "CRITICAL THREAT — DO NOT OPEN LINK OR SHARE PIN" if is_threat else "VERIFIED SAFE — LEGITIMATE BANKING FORMAT"
 verdict_advice = (
@@ -442,7 +469,6 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-# Vector Decomposition Bar
 v_cols = st.columns(4)
 for idx, (v_name, v_val) in enumerate(vectors.items()):
     v_cols[idx].metric(v_name, f"{v_val}/100")
@@ -518,7 +544,7 @@ with tx_r:
 st.markdown("""
 <div class="sec-header">
   <h2 class="sec-title">03. Batch Ledger CSV Audit</h2>
-  <p class="sec-desc">Upload a bank transaction CSV for bulk scoring, or download a sample 12-transaction audit file to test immediately.</p>
+  <p class="sec-desc">Upload a bank transaction CSV for bulk scoring, or download the sample audit ledger to test immediately.</p>
 </div>
 """, unsafe_allow_html=True)
 
