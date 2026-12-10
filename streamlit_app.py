@@ -51,7 +51,7 @@ def load_engines():
     trust = rng.beta(5, 1.5, n)
     dist = rng.exponential(20, n)
     y = rng.choice([0, 1], n, p=[0.92, 0.08])
-    fraud_idx = rng.where(y == 1)[0]
+    fraud_idx = np.where(y == 1)[0]
     amt[fraud_idx] = rng.uniform(25000, 95000, len(fraud_idx))
     old_b[fraud_idx] = amt[fraud_idx] + rng.uniform(0, 500, len(fraud_idx))
     new_b[fraud_idx] = rng.uniform(0, 200, len(fraud_idx))
